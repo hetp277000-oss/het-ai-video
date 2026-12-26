@@ -41,7 +41,8 @@ for s in mine:
             lines = __import__('common').PLOT_LINES.get(lang, __import__('common').PLOT_LINES["hi"])[s["stage"]]
             s["text"] = lines[s.get("rep", 0) % len(lines)]
         house = f"a {topic}" if topic else "a modern two storey house"
-        s["visual"] = s["base_prompt"].replace("{house}", house)
+        early = s["stage"] in ("RCC structure", "brickwork", "plaster")
+        s["visual"] = s["base_prompt"].replace("{house}", "a modern house" if early else house)
     else:
         if s.get("text"):
             msg = (f"Video topic: {topic}. Narration of this scene: {s['text']}\n"
