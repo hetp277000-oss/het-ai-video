@@ -127,8 +127,8 @@ if style == "plot2home":
     # build the timelapse backwards: final house -> finishing -> ... -> empty plot, each from the next one,
     # so every stage keeps the same camera, plot and outline.
     order = [x for x in reversed(scenes)]
-    BACK = {"night view": 0.6, "final look": 0.0, "finishing": 0.55, "plaster": 0.65, "brickwork": 0.75,
-            "RCC structure": 0.82, "columns": 0.88, "foundation": 0.9, "site cleaning": 0.9, "empty plot": 0.92}
+    BACK = {"night view": 0.7, "final look": 0.0, "finishing": 0.55, "plaster": 0.65, "brickwork": 0.75,
+            "RCC structure": 0.82, "columns": 0.88, "foundation": 0.9, "site cleaning": 0.93, "empty plot": 0.97}
     cache, nxt = {}, final_house
     for sc in order:
         if sc["stage"] == "night view":
