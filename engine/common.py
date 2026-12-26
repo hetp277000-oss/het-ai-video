@@ -63,16 +63,16 @@ LANG_NAME = {"hi": "Hindi (Devanagari script, simple spoken Hindi like a YouTube
 WPS = {"hi": 2.4, "en": 2.5, "gu": 2.2}
 
 PLOT_STAGES = [
-    ("empty plot", "an empty vacant residential land plot with dry grass and soil, boundary marked with ropes, Indian city street, daytime, wide shot"),
-    ("site cleaning", "workers clearing and levelling a vacant residential plot, JCB excavator, soil heaps, Indian construction site, daytime"),
-    ("foundation", "excavated foundation trenches and steel reinforcement bars for column footings on a residential plot, construction workers, daytime"),
-    ("columns", "RCC concrete columns and plinth beams rising with steel rods and wooden shuttering, residential construction site, daytime"),
-    ("RCC structure", "grey RCC concrete frame structure of a modern two storey house with slabs and columns, scaffolding, construction site, daytime"),
-    ("brickwork", "red brick walls being built inside the concrete frame of a modern two storey house, scaffolding, workers, daytime"),
-    ("plaster", "plastered grey walls of a modern two storey house under construction, window openings, scaffolding, daytime"),
-    ("finishing", "modern two storey house facade getting finishing work, wooden cladding fins, large glass windows being fitted, daytime"),
+    ("empty plot", "empty vacant land plot, bare brown soil and dry grass, nothing built, no building at all, boundary ropes, same street and trees, daytime"),
+    ("site cleaning", "yellow excavator levelling bare soil on an empty plot, mud heaps, no building, construction site, same street and trees, daytime"),
+    ("foundation", "foundation excavation pits with steel rebar cages and concrete footings in the ground, no walls, no building above ground, workers, daytime"),
+    ("columns", "only bare grey concrete columns with steel rods sticking out and wooden shuttering on a plinth, no walls, no floors above, construction site, daytime"),
+    ("RCC structure", "bare grey RCC concrete skeleton frame of {house}, only columns and floor slabs, open sides, no walls, no windows, bamboo scaffolding, construction site, daytime"),
+    ("brickwork", "unfinished {house} with exposed red brick walls inside grey concrete frame, empty window openings, scaffolding, construction workers, daytime"),
+    ("plaster", "unpainted grey cement plastered {house} under construction, empty window openings, scaffolding, daytime"),
+    ("finishing", "{house} nearly finished, workers fixing wooden cladding fins and installing big glass windows, scaffolding partly removed, daytime"),
     ("final look", "{house}, completed, beautiful landscaping, daytime, architectural photography"),
-    ("night view", "{house}, completed, at night with soft warm lights glowing, warm cove lighting, dusk sky, architectural photography"),
+    ("night view", "{house}, completed, at night, dark blue night sky, soft warm golden lights glowing from windows and cove lighting, architectural photography"),
 ]
 
 
