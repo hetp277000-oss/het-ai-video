@@ -30,19 +30,16 @@ NEG = "text, watermark, logo, letters, blurry, deformed, ugly, cartoon, lowres"
 suffix = STYLE_SUFFIX.get(style, STYLE_SUFFIX["story"])
 
 # ---------- 1. narration + visual prompts ----------
-wait_llm()
+if style != "plot2home":
+    wait_llm()
 lname = LANG_NAME.get(lang, "Hindi")
 prev_text = ""
 for s in mine:
     words = max(6, int((s["secs"] - 0.4) * WPS.get(lang, 2.4)))
     if style == "plot2home":
         if not s.get("text"):
-            first = s["i"] == 0
-            msg = (f"A short real-estate reel shows a house being built from an empty plot to the final look: {topic}.\n"
-                   f"Write the voice-over line for the '{s['stage']}' stage" + (" (this is the opening hook, ask a catchy question)" if first else "") +
-                   f". Language: {lname}. About {words} words, one or two sentences, exciting, no emojis, no quotes. "
-                   f"Previous line: {prev_text or '(none)'}. Output only the line.")
-            s["text"] = llm([{"role": "user", "content": msg}], max_tokens=words * 6, temperature=0.8).split("\n")[0].strip().strip('"')
+            lines = __import__('common').PLOT_LINES.get(lang, __import__('common').PLOT_LINES["hi"])[s["stage"]]
+            s["text"] = lines[s.get("rep", 0) % len(lines)]
         house = f"a {topic}" if topic else "a modern two storey house"
         s["visual"] = s["base_prompt"].replace("{house}", house)
     else:
@@ -63,7 +60,7 @@ for s in mine:
                    "\"visual\" = one English prompt for an AI image generator describing exactly what is seen (subject, place, action, lighting, camera angle), no text in the image.")
             d = None
             for _ in range(3):
-                d = __import__('common').parse_json(llm([{"role": "user", "content": msg}], max_tokens=words * 7 + 120, json_mode=True))
+                d = __import__('common').parse_json(llm([{"role": "user", "content": msg}], max_tokens=words * 9 + 160, json_mode=True))
                 if d and d.get("text"):
                     break
             d = d or {}
@@ -125,16 +122,31 @@ final_house = None
 if style == "plot2home":
     house = f"a {topic}" if topic else "a modern two storey house"
     final_house = gen(f"{house}, completed, beautiful landscaping, daytime, architectural photography", seed0)
-STRENGTH = {"empty plot": 0.85, "site cleaning": 0.82, "foundation": 0.78, "columns": 0.72, "RCC structure": 0.66,
-            "brickwork": 0.6, "plaster": 0.55, "finishing": 0.45, "final look": 0.25, "night view": 0.55}
+if style == "plot2home":
+    # build the timelapse backwards: final house -> finishing -> ... -> empty plot, each from the next one,
+    # so every stage keeps the same camera, plot and outline.
+    order = [x for x in reversed(scenes)]
+    BACK = {"night view": 0.5, "final look": 0.0, "finishing": 0.5, "plaster": 0.55, "brickwork": 0.6,
+            "RCC structure": 0.65, "columns": 0.7, "foundation": 0.72, "site cleaning": 0.75, "empty plot": 0.8}
+    cache, nxt = {}, final_house
+    for sc in order:
+        if sc["stage"] == "night view":
+            cache[sc["i"]] = gen(sc["visual"], seed0 + sc["i"] * 13, final_house, BACK["night view"])
+            continue
+        if sc["stage"] == "final look" and not sc.get("rep"):
+            cache[sc["i"]] = final_house
+        else:
+            nxt = gen(sc["visual"], seed0 + sc["i"] * 13, nxt, BACK.get(sc["stage"], 0.6))
+            cache[sc["i"]] = nxt
+        if sc["i"] <= min(m["i"] for m in mine):
+            break
 for s in mine:
     k = 1 if style == "plot2home" else max(1, round(s["len"] / 5))
     s["imgs"] = []
     for j in range(k):
         seed = seed0 + s["i"] * 13 + j
         if style == "plot2home":
-            st = STRENGTH.get(s["stage"], 0.6)
-            im = gen(s["visual"], seed, final_house, st) if s["stage"] != "final look" or s.get("rep") else final_house
+            im = cache[s["i"]]
         else:
             vp = s["visual"] if j == 0 else f"{s['visual']}, different camera angle"
             im = gen(vp, seed)

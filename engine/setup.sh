@@ -13,7 +13,9 @@ case $part in
     [ -f fonts/Hind-Bold.ttf ] || curl -sL -o fonts/Hind-Bold.ttf https://github.com/google/fonts/raw/main/ofl/hind/Hind-Bold.ttf
     ;;
   llm)
-    [ -f $M/llm.gguf ] || curl -sL -o $M/llm.gguf https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf
+    if [ "${LLM:-3b}" = "7b" ]; then G=$M/llm7.gguf; U=https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+    else G=$M/llm.gguf; U=https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf; fi
+    [ -f $G ] || curl -sL -o $G $U
     if ! [ -d llama ]; then
       curl -sL https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-ubuntu-x64.tar.gz | tar xz
       mv llama-b13718 llama 2>/dev/null || mv build/bin llama 2>/dev/null || true
@@ -21,7 +23,7 @@ case $part in
     SRV=$(find llama -name llama-server -type f | head -1)
     chmod +x "$SRV"
     D=$(dirname "$SRV")
-    LD_LIBRARY_PATH=$D nohup "$SRV" -m $M/llm.gguf -c 4096 -t $(nproc) --port 8080 -np 1 > llm.log 2>&1 &
+    LD_LIBRARY_PATH=$D nohup "$SRV" -m $G -c 4096 -t $(nproc) --port 8080 -np 1 > llm.log 2>&1 &
     ;;
   tts)
     [ -d piper ] || curl -sL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar xz

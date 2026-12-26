@@ -76,6 +76,33 @@ PLOT_STAGES = [
 ]
 
 
+PLOT_LINES = {
+ "hi": {
+  "empty plot": ["खाली प्लॉट पर ऐसा घर? पहले इसका स्ट्रक्चर देखो, फिर फाइनल लुक।", "ये था एक सादा सा खाली प्लॉट।"],
+  "site cleaning": ["शुरुआत हुई प्लॉट की सफ़ाई और लेवलिंग से।", "मशीनों ने ज़मीन को बराबर किया।"],
+  "foundation": ["फिर गहरी खुदाई करके मज़बूत फाउंडेशन तैयार हुआ।", "सरिया और कंक्रीट से नींव भरी गई।"],
+  "columns": ["सरिया और कंक्रीट से कॉलम और प्लिंथ बीम खड़े हुए।", "एक एक कॉलम ऊपर उठने लगा।"],
+  "RCC structure": ["धीरे धीरे पूरा आर सी सी स्ट्रक्चर तैयार हो गया।", "स्लैब डलते ही घर का ढांचा दिखने लगा।"],
+  "brickwork": ["अब ईंटों की दीवारों से घर ने शेप लेना शुरू किया।", "हर मंज़िल पर दीवारें खड़ी हो गईं।"],
+  "plaster": ["प्लास्टर के बाद दीवारें स्मूद और साफ़ हो गईं।", "अब घर फ़िनिशिंग के लिए तैयार था।"],
+  "finishing": ["फ़िनिशिंग में वुडन फ़िन्स और बड़ी ग्लास विंडोज़ इसे फ़्यूचरिस्टिक लुक देती हैं।", "हर कोने पर बारीकी से काम हुआ।"],
+  "final look": ["और ये रहा फाइनल लुक, एकदम शानदार।", "देखो कैसा बदल गया वही खाली प्लॉट।"],
+  "night view": ["रात में सॉफ़्ट वॉर्म लाइटिंग इसकी हर कर्व को खूबसूरती से हाइलाइट करती है। आपके प्लॉट पर ऐसा घर कैसा लगेगा?", "रात में ये घर किसी महल से कम नहीं लगता।"],
+ },
+ "en": {
+  "empty plot": ["A house like this on an empty plot? Watch the structure first, then the final look.", "It all started with a plain empty plot."],
+  "site cleaning": ["First, the plot was cleared and levelled.", "Machines flattened the ground."],
+  "foundation": ["Then deep trenches and a strong foundation went in.", "Steel and concrete filled the footings."],
+  "columns": ["Steel and concrete columns started rising.", "Column by column, it grew."],
+  "RCC structure": ["Slowly the full RCC frame took shape.", "With every slab, the house appeared."],
+  "brickwork": ["Brick walls gave the house its form.", "Walls went up on every floor."],
+  "plaster": ["After plaster, the walls turned smooth and clean.", "Now it was ready for finishing."],
+  "finishing": ["Wooden fins and big glass windows give it a futuristic look.", "Every corner got careful detailing."],
+  "final look": ["And here is the final look. Stunning.", "Look what that empty plot became."],
+  "night view": ["At night, soft warm lighting highlights every curve. How would this look on your plot?", "At night it glows like a palace."],
+ }}
+
+
 def scene_plan(job):
     """Decide scene count / seconds per scene."""
     secs = max(15, min(1800, int(float(job.get("minutes", 1)) * 60)))

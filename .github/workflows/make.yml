@@ -52,12 +52,14 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/models
-          key: llm-qwen25-3b-q4km-v1
+          key: llm-qwen25-7b-q4km-v1
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: hf-sdturbo-fp16-v1
-      - run: bash engine/setup.sh llm ffmpeg tts img
+      - run: |
+          STYLE=$(python3 -c "import json;print(json.load(open('plan.json'))['job'].get('style'))")
+          if [ "$STYLE" = plot2home ]; then bash engine/setup.sh ffmpeg tts img; else LLM=7b bash engine/setup.sh llm ffmpeg tts img; fi
       - run: python3 engine/shard.py ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         with:
