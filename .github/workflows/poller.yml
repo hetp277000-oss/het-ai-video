@@ -1,0 +1,26 @@
+name: job queue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+concurrency:
+  group: poller
+  cancel-in-progress: false
+permissions:
+  actions: write
+  contents: read
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: watch queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/poller.py
+      - name: restart
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run poller.yml --repo "$GITHUB_REPOSITORY" || true
